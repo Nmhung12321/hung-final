@@ -2,10 +2,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { Product } from "../types";
 
-// Initialize the Gemini client
-// Note: Using process.env.API_KEY directly as required by the @google/genai coding guidelines.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 const SYSTEM_INSTRUCTION = `
 You are an expert AI assistant specializing in PC hardware for the shop "NexusPC".
 Your task is to advise on PC configurations or suggest components based on customer needs (e.g., gaming, workstation, office, budget).
@@ -27,6 +23,9 @@ export const getPCRecommendation = async (
   chatHistory: { role: string; text: string }[]
 ): Promise<string> => {
   try {
+    // Fix: Initialize GoogleGenAI right before making the API call to use the latest environment variables
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    
     // Convert inventory to a string representation for context
     const inventoryContext = inventory.map(p => 
       `- [${p.category}] ${p.name}: ${p.price.toLocaleString('vi-VN')} VND (${p.specs})`

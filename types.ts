@@ -1,13 +1,15 @@
+
 export enum Category {
-  PREBUILT = 'Pre-built PC',
-  CPU = 'CPU',
-  GPU = 'GPU',
-  RAM = 'RAM',
-  MAINBOARD = 'Motherboard',
-  STORAGE = 'Storage',
-  PSU = 'PSU',
-  CASE = 'Case',
-  MONITOR = 'Monitor'
+  PREBUILT = 'PC Nguyên Bộ',
+  CPU = 'Vi xử lý (CPU)',
+  GPU = 'Card đồ họa (GPU)',
+  RAM = 'Bộ nhớ (RAM)',
+  MAINBOARD = 'Bo mạch chủ (Main)',
+  STORAGE = 'Ổ cứng (SSD/HDD)',
+  PSU = 'Nguồn (PSU)',
+  CASE = 'Vỏ máy (Case)',
+  MONITOR = 'Màn hình',
+  COOLER = 'Tản nhiệt'
 }
 
 export interface Product {
@@ -33,18 +35,18 @@ export interface Message {
 }
 
 export type ViewState = 
-  | 'HOME'            // 1
-  | 'SHOP'            // 2
-  | 'PRODUCT_DETAIL'  // 3
-  | 'CART'            // 4
-  | 'CHECKOUT'        // 5
-  | 'ORDER_SUCCESS'   // 6
-  | 'BUILDER'         // 7: Custom PC Builder
-  | 'ABOUT'           // 8: Company info
-  | 'CONTACT'         // 9: Contact form & details
-  | 'FAQ'             // 10: Help center
-  | 'BLOG'            // 11: Tech news & guides
-  | 'WARRANTY'        // 12: Policy details
-  | 'LOCATIONS'       // 13: Store locations
-  | 'ACCOUNT'         // 14: User profile/Orders
-  | 'REVIEWS';        // 15: Customer feedback
+  | 'HOME'
+  | 'SHOP'
+  | 'PRODUCT_DETAIL'
+  | 'CART'
+  | 'CHECKOUT'
+  | 'ORDER_SUCCESS'
+  | 'BUILDER'
+  | 'ABOUT'
+  | 'CONTACT'
+  | 'FAQ'
+  | 'BLOG'
+  | 'WARRANTY'
+  | 'LOCATIONS'
+  | 'ACCOUNT'
+  | 'REVIEWS';
